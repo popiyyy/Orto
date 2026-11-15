@@ -24,3 +24,12 @@ backend/
 cd backend
 go run cmd/server/main.go
 ```
+
+## Menjalankan Docker 
+``` bash 
+# Salin konfigurasi environment jika diperlukan kustomisasi
+cp .env.example .env                                         
+
+# Jalankan seluruh stack (Postgres, Redis, Go Backend)               
+docker compose up -d --build
+```

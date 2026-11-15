@@ -1,0 +1,12 @@
+# Git ignore for root repository
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

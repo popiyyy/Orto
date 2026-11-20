@@ -3,6 +3,7 @@ package services
 import (
 	"log"
 	"sync"
+	"encoding/json"
 
 	"github.com/gofiber/contrib/websocket"
 )
@@ -61,4 +62,11 @@ func (h *Hub) UnregisterClient(c *websocket.Conn) {
 
 func BroadcastStatusUpdate(message string) {
 	WSHub.broadcast <- []byte(message)
+}
+
+func (h *Hub) Broadcast(data interface{}) {
+	bytes, err := json.Marshal(data)
+	if err == nil {
+		h.broadcast <- bytes
+	}
 }

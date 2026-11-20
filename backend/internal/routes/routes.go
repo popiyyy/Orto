@@ -2,6 +2,7 @@ package routes
 
 import (
 	"orthovision-backend/internal/handlers"
+	"orthovision-backend/internal/middleware"
 	"orthovision-backend/internal/services"
 
 	"github.com/gofiber/contrib/websocket"
@@ -14,24 +15,28 @@ func SetupRoutes(app *fiber.App) {
 	// Health Check
 	api.Get("/health", handlers.HealthCheck)
 
-	// Auth routes (Fase 3.1)
+	// Auth routes (Public & Protected)
 	auth := api.Group("/auth")
-	auth.Post("/login", handlers.LoginStub)
-	auth.Get("/me", handlers.GetProfileStub)
+	auth.Post("/login", handlers.Login)
+	auth.Get("/me", middleware.Protected(), handlers.GetProfile)
 
-	// Patients & Medical Records routes (Fase 3.2)
-	patients := api.Group("/patients")
-	patients.Get("/", handlers.ListPatientsStub)
-	patients.Post("/", handlers.CreatePatientStub)
-	patients.Get("/:id", handlers.GetPatientStub)
+	// Patients routes (Protected)
+	patients := api.Group("/patients", middleware.Protected())
+	patients.Get("/", handlers.ListPatients)
+	patients.Post("/", handlers.CreatePatient)
+	patients.Get("/:id", handlers.GetPatient)
 
-	// MRI Scans & Presigned URL Uploads (Fase 3.3)
-	scans := api.Group("/scans")
-	scans.Post("/presigned-url", handlers.GetPresignedURLStub)
-	scans.Post("/enqueue", handlers.EnqueueScanStub)
-	scans.Get("/:id", handlers.GetScanStatusStub)
+	// MRI Scans routes (Protected)
+	scans := api.Group("/scans", middleware.Protected())
+	scans.Post("/presigned-url", handlers.GetPresignedURL)
+	scans.Post("/enqueue", handlers.EnqueueScan)
+	scans.Get("/:id", handlers.GetScanStatus)
+	scans.Post("/:id/approve", handlers.ApproveReport)
 
-	// Real-Time WebSocket for analysis updates (Fase 3.4)
+	// Internal Webhook untuk Service AI
+	api.Post("/internal/ai-callback", handlers.ReceiveAIResults)
+
+	// Real-Time WebSocket untuk monitoring proses AI
 	app.Use("/ws", func(c *fiber.Ctx) error {
 		if websocket.IsWebSocketUpgrade(c) {
 			return c.Next()

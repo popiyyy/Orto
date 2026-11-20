@@ -1,9 +1,9 @@
-# --- Stage 1: Build binary ---
 FROM golang:1.24-alpine AS builder
 
 WORKDIR /app
 
-# Cache dependencies
+RUN apk add --no-cache git ca-certificates   
+
 COPY go.mod go.sum ./
 RUN go mod download
 
@@ -11,7 +11,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o server ./cmd/server
 
-# --- Stage 2: Minimal runtime image ---
+# Minimal runtime image ---
 FROM alpine:3.20
 
 WORKDIR /app

@@ -54,6 +54,39 @@ services:
       redis:
         condition: service_healthy
 
+  # Python AI Inference Service & Worker
+  ai-service:
+    build: 
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: orthovision_ai_service
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ai-service:/app
+      - ./ai-service/kernel_cache:/app/kernel_cache
+    mem_limit: 5g
+    memswap_limit: 7g
+    environment:
+      - REDIS_ADDR=redis:6379
+      - REDIS_QUEUE=orthovision:mri_tasks
+      - BACKEND_URL=http://backend:8080
+      - PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+      - RSNA_KERNEL_CACHE=/app/kernel_cache
+      - OMP_NUM_THREADS=4
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1 
+              capabilities: [gpu]
+    
+    depends_on:
+      redis:
+        condition: service_healthy
+
 volumes:
   postgres_data:
   redis_data:

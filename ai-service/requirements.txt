@@ -1,9 +1,24 @@
+# Web Framework & API
 fastapi>=0.115.0
 uvicorn>=0.30.0
+python-multipart>=0.0.9
+
+# Data & Medical Imaging
 pydicom>=3.0.0
-numpy>=1.26.0 
+numpy>=1.26.0,<2.0.0 
+pandas>=2.0.0
+opencv-python-headless>=4.8.0
 pillow>=10.4.0
-onnxruntime>=1.19.0
+
+# Deeplearning Backbone
+timm>=1.0.28
+safetensors>=0.4.0
+
+# Infrastructure & Integration 
 redis>=5.0.0
 requests>=2.34.0
 python-dotenv>=1.0.0
+
+# Install terpisah 
+# torch 
+# torchvision

@@ -1,7 +1,12 @@
 # Git ignore for root repository
+venv/
+.venv/
+.venv_linux/
 .env
 .env.*
 !.env.example
+__pycache__/
+*.py[cod]
 
 # IDE
 .vscode/
@@ -10,3 +15,18 @@
 # OS
 .DS_Store
 Thumbs.db
+
+# File besar
+*.pt
+*.safetensors
+*.bin
+*.onnx
+*.so
+
+# AI Service - Model Weight & Engine 
+ai-service/models/dl/
+ai-service/models/packages/
+ai-service/models/package/
+ai-service/models/engine/
+ai-service/kernel_cache/
+ai-service/storage/
